@@ -1,65 +1,134 @@
+let expenses = JSON.parse(
+    localStorage.getItem("expenses")
+) || [];
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>My Expense Manager</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+const colors = [
+    "#ff6384",
+    "#36a2eb",
+    "#ffce56",
+    "#9966ff",
+    "#20c997",
+    "#ff9f40",
+    "#4bc0c0",
+    "#e76f51"
+];
 
-<div class="container">
+function addExpense() {
 
-    <h1>💰 Expense Manager</h1>
+    let category = document.getElementById("category").value;
+    let amount = Number(document.getElementById("amount").value);
+    let date = document.getElementById("date").value;
 
-    <div class="form">
-        <h2>Add New Expense</h2>
+    if (!category || amount <= 0 || !date || !Number.isFinite(amount)) {
+        alert("Please enter category, amount and date!");
+        return;
+    }
 
-        <select id="category">
-            <option value="">Select Category</option>
-            <option>Food</option>
-            <option>Shopping</option>
-            <option>Travel</option>
-            <option>Education</option>
-            <option>Bills</option>
-            <option>Health</option>
-            <option>Entertainment</option>
-            <option>Other</option>
-        </select>
+    expenses.push({
+        category: category,
+        amount: amount,
+        date: date
+    });
 
-        <input type="number" id="amount"
-        placeholder="Enter Amount">
+    localStorage.setItem("expenses", JSON.stringify(expenses));
 
-        <input type="date" id="date">
+    document.getElementById("category").value = "";
+    document.getElementById("amount").value = "";
+    document.getElementById("date").value = "";
 
-        <button class="add-btn" onclick="addExpense()">
-            Add Expense
-        </button>
-    </div>
+    showData();
+}
 
-    <div class="total">
-        <h2>Total Expense</h2>
-        <h1 id="total">₹0</h1>
-    </div>
+function showData() {
 
-    <h2>📊 Spending Analysis</h2>
+    let total = 0;
+    let categories = {};
 
-    <div id="circles" class="circles"></div>
+    expenses.forEach(exp => {
+        total += exp.amount;
 
-    <div class="highest">
-        <h3>🏆 Highest Spending</h3>
-        <p id="highest">No expenses yet</p>
-    </div>
+        categories[exp.category] =
+            (categories[exp.category] || 0) + exp.amount;
+    });
 
-    <h2>📜 Expense History</h2>
+    document.getElementById("total").innerText =
+        "₹" + total.toLocaleString("en-IN");
 
-    <div id="history"></div>
+    let circles = document.getElementById("circles");
+    circles.innerHTML = "";
 
-    <button class="reset-btn" onclick="resetExpenses()">
-        Reset All
-    </button>
+    let i = 0;
 
-</div>
+    for (let category in categories) {
 
-<script src="script.js"></script>
-</body>
-</html>
+        circles.innerHTML += `
+            <div class="circle" style="background:${colors[i % colors.length]}">
+                <strong>${category}</strong>
+                <b>₹${categories[category].toLocaleString("en-IN")}</b>
+            </div>
+        `;
+
+        i++;
+    }
+
+    let highest = document.getElementById("highest");
+
+    if (Object.keys(categories).length > 0) {
+
+        let maxCategory = Object.keys(categories).reduce(
+            (a, b) => categories[a] > categories[b] ? a : b
+        );
+
+        highest.innerText =
+            maxCategory + " - ₹" +
+            categories[maxCategory].toLocaleString("en-IN");
+
+    } else {
+        highest.innerText = "No expenses yet";
+    }
+
+    let history = document.getElementById("history");
+    history.innerHTML = "";
+
+    expenses.forEach((exp, index) => {
+
+        history.innerHTML += `
+            <div class="expense">
+                <span>
+                    <b>${exp.category}</b><br>
+                    ${exp.date}
+                </span>
+
+                <b>₹${exp.amount.toLocaleString("en-IN")}</b>
+
+                <button class="delete-btn"
+                onclick="deleteExpense(${index})">
+                    Delete
+                </button>
+            </div>
+        `;
+    });
+}
+
+function deleteExpense(index) {
+
+    expenses.splice(index, 1);
+
+    localStorage.setItem("expenses", JSON.stringify(expenses));
+
+    showData();
+}
+
+function resetExpenses() {
+
+    if (confirm("Delete all expense history?")) {
+
+        expenses = [];
+
+        localStorage.removeItem("expenses");
+
+        showData();
+    }
+}
+
+showData();
