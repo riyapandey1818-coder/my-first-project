@@ -1,1 +1,52 @@
+body {
+    font-family: Arial;
+    background: #f1f5f9;
+    text-align: center;
+    padding: 15px;
+}
 
+h1 {
+    color: #2563eb;
+}
+
+.box {
+    background: white;
+    padding: 20px;
+    margin: 15px auto;
+    max-width: 500px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px #ccc;
+}
+
+input {
+    display: block;
+    width: 90%;
+    padding: 12px;
+    margin: 10px auto;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px;
+    margin: 5px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+li {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+canvas {
+    max-height: 250px;
+}
