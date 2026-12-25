@@ -1,62 +1,52 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Expense Manager</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div class="container">
+    <h1>My Expense Manager</h1>
 
-    <h1>💰 Expense Manager</h1>
-
-    <div class="form">
-        <h2>Add New Expense</h2>
-
-        <select id="category">
-            <option value="">Select Category</option>
-            <option>Food</option>
-            <option>Shopping</option>
-            <option>Travel</option>
-            <option>Education</option>
-            <option>Bills</option>
-            <option>Health</option>
-            <option>Entertainment</option>
-            <option>Other</option>
-        </select>
-
-        <input type="number" id="amount"
-        placeholder="Enter Amount">
-
-        <input type="date" id="date">
-
-        <button class="add-btn" onclick="addExpense()">
-            Add Expense
-        </button>
+    <div class="summary">
+        <h3>Total Spending</h3>
+        <h2 id="total">₹0</h2>
     </div>
 
-    <div class="total">
-        <h2>Total Expense</h2>
-        <h1 id="total">₹0</h1>
+    <h3>Select Category</h3>
+
+    <div class="categories">
+        <button style="background:#ff6384" onclick="selectCategory('Food')">Food</button>
+        <button style="background:#36a2eb" onclick="selectCategory('Shopping')">Shopping</button>
+        <button style="background:#ffce56" onclick="selectCategory('Travel')">Travel</button>
+        <button style="background:#4bc0c0" onclick="selectCategory('Bills')">Bills</button>
+        <button style="background:#9966ff" onclick="selectCategory('Other')">Other</button>
     </div>
 
-    <h2>📊 Spending Analysis</h2>
+    <p id="selected">Selected: Food</p>
 
-    <div id="circles" class="circles"></div>
+    <input type="number" id="amount" placeholder="Enter Amount">
+    <input type="date" id="date">
 
-    <div class="highest">
-        <h3>🏆 Highest Spending</h3>
-        <p id="highest">No expenses yet</p>
+    <button class="add-btn" onclick="addExpense()">Add Expense</button>
+
+    <h2>Expense Breakdown</h2>
+
+    <div class="chart" id="chart">
+        <div class="chart-center">
+            <h3 id="chartTotal">₹0</h3>
+            <p>Total Spend</p>
+        </div>
     </div>
 
-    <h2>📜 Expense History</h2>
+    <div id="legend"></div>
 
+    <h2>Expense History</h2>
     <div id="history"></div>
-
-    <button class="reset-btn" onclick="resetExpenses()">
-        Reset All
-    </button>
-
 </div>
 
 <script src="script.js"></script>
