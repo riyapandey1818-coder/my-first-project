@@ -1,1 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
 
+<h1>Expense Manager</h1>
+
+<div class="box">
+    <h3>Total Income: ₹<span id="income">0</span></h3>
+    <h3>Total Expense: ₹<span id="expense">0</span></h3>
+    <h3>Balance: ₹<span id="balance">0</span></h3>
+</div>
+
+<div class="box">
+    <h2>Add Transaction</h2>
+
+    <input id="title" placeholder="Enter expense name">
+    <input id="amount" type="number" placeholder="Enter amount">
+
+    <h3>Select Type</h3>
+    <button onclick="setType('expense')">Add Expense</button>
+    <button onclick="setType('income')">Add Income</button>
+
+    <h3>Select Category</h3>
+    <div>
+        <button onclick="setCategory('Food')">Food</button>
+        <button onclick="setCategory('Shopping')">Shopping</button>
+        <button onclick="setCategory('Travel')">Travel</button>
+        <button onclick="setCategory('Education')">Education</button>
+        <button onclick="setCategory('Other')">Other</button>
+    </div>
+
+    <p id="selected">Expense | Food</p>
+
+    <button onclick="addTransaction()">Save Transaction</button>
+</div>
+
+<div class="box">
+    <h2>Expense Chart</h2>
+    <canvas id="chart"></canvas>
+    <h3 id="highest">No expenses yet</h3>
+</div>
+
+<div class="box">
+    <h2>History</h2>
+    <ul id="history"></ul>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
