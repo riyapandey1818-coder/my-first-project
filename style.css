@@ -1,52 +1,118 @@
 body {
-    font-family: Arial;
-    background: #f1f5f9;
-    text-align: center;
-    padding: 15px;
+    font-family: Arial, sans-serif;
+    background: #f0f3f8;
+    margin: 0;
+    padding: 20px;
 }
 
-h1 {
-    color: #2563eb;
-}
-
-.box {
+.container {
+    max-width: 800px;
+    margin: auto;
     background: white;
     padding: 20px;
-    margin: 15px auto;
-    max-width: 500px;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px #ccc;
+    border-radius: 15px;
 }
 
-input {
-    display: block;
-    width: 90%;
+h1, h2 {
+    text-align: center;
+}
+
+.form {
+    background: #eef2ff;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+input, select {
+    width: 100%;
     padding: 12px;
-    margin: 10px auto;
+    margin: 8px 0;
+    box-sizing: border-box;
     border: 1px solid #ccc;
-    border-radius: 6px;
+    border-radius: 7px;
 }
 
 button {
-    background: #2563eb;
-    color: white;
-    border: none;
     padding: 12px;
-    margin: 5px;
+    border: none;
     border-radius: 7px;
     cursor: pointer;
+    color: white;
+    margin: 5px;
 }
 
-button:hover {
-    background: #1d4ed8;
+.add-btn {
+    background: #28a745;
+    width: 100%;
 }
 
-li {
-    padding: 10px;
-    text-align: left;
-    border-bottom: 1px solid #ddd;
+.reset-btn {
+    background: #dc3545;
+    width: 100%;
 }
 
-canvas {
-    max-height: 250px;
+.total {
+    background: #dbeafe;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 12px;
+}
+
+.circles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.circle {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    font-size: 13px;
+}
+
+.circle strong {
+    font-size: 16px;
+}
+
+.highest {
+    background: #fff3cd;
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.expense {
+    background: #f1f5f9;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.delete-btn {
+    background: #dc3545;
+}
+
+@media(max-width: 500px) {
+    .container {
+        padding: 12px;
+    }
+
+    .circle {
+        width: 105px;
+        height: 105px;
+    }
 }
